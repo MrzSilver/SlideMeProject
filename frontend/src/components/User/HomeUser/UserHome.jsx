@@ -129,6 +129,11 @@ function UserHome() {
             </Carousel>
           </Link>
         </div>
+        <Link to="/AllCoupon" className="mb-4 w-[291px] h-[50px]">
+          <div className="bg-[#48d065] text-white w-full h-full rounded-[20px] font-bold text-lg flex items-center justify-center hover:bg-[#2ea144] transition">
+            Coupon
+          </div>
+        </Link>
       </div>
     </div>
   );

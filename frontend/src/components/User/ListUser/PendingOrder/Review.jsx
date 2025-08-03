@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { use, useEffect, useState } from "react";
 
 function StarRating({ label, rating, setRating }) {
   return (
@@ -10,9 +10,8 @@ function StarRating({ label, rating, setRating }) {
             key={star}
             onClick={() => setRating(star)}
             xmlns="http://www.w3.org/2000/svg"
-            className={`h-6 w-6 cursor-pointer ${
-              star <= rating ? "text-green-500" : "text-gray-300"
-            }`}
+            className={`h-6 w-6 cursor-pointer ${star <= rating ? "text-green-500" : "text-gray-300"
+              }`}
             fill="currentColor"
             viewBox="0 0 20 20"
           >
@@ -29,7 +28,27 @@ function Review() {
   const [safety, setSafety] = useState(0);
   const [fairPrice, setFairPrice] = useState(0);
   const [driverAttitude, setDriverAttitude] = useState(0);
+  const [text, setText] = useState("");
   const [comment, setComment] = useState("");
+  const orderId = 1
+  const imageUrl = `http://localhost:3000/api/image/${orderId}`;
+
+  useEffect(() => {
+    const fetchCompleteDetail = async () => {
+      try {
+        const response = await fetch(`http://localhost:3000/api/complete/${orderId}`);
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        const data = await response.json();
+        setText(data.completeDetail);
+      } catch (error) {
+        console.error("Error fetching complete detail:", error);
+      }
+    };
+
+    fetchCompleteDetail();
+  }, [orderId]);
 
   return (
     <div style={{ overflow: "hidden" }}>
@@ -40,18 +59,17 @@ function Review() {
 
       {/* Icons */}
       <div className="flex items-center justify-center mt-4">
-  <div className="w-20 h-20 bg-gray-200 rounded-full flex justify-center items-center z-10">
-    <i className="fas fa-car text-xl text-gray-700"></i>
-  </div>
-  <div className="w-20 h-20 bg-red-200 rounded-full flex justify-center items-center -ml-8 z-0">
-    <i className="fas fa-user text-xl text-gray-700"></i>
-  </div>
-</div>
+      <img
+        src={imageUrl}
+        alt="Complete"
+        style={{ maxWidth: '100%', height: 'auto', borderRadius: '10px' }}
+      /> 
+      </div>
 
 
       {/* Shop Name */}
       <div className="text-center mt-2 mb-4">
-        <h2 className="text-lg font-semibold">ชื่อร้านค้า</h2>
+        <h2 className="text-lg font-semibold">{text}</h2>
       </div>
 
       {/* Ratings */}

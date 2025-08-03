@@ -1,10 +1,13 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Carousel } from "react-bootstrap";
 
 function PaymentConfirm() {
   const navigate = useNavigate();
-
+  
+  const location = useLocation();
+  const data = location.state?.data || null; // Get data from location state if available
+  console.log('data', data)
   return (
     <div style={{ overflow: "hidden" }}>
       {/* header */}
@@ -106,11 +109,11 @@ function PaymentConfirm() {
             <p className="mb-0">ค่าอุปกรณ์</p>
             <p className="mb-0 text-end">500</p>
           </div>
-          {/* แสดงหลังจากที่กดใช้ส่วนลด */}
-          {/* <div className="grid grid-cols-[3fr_1fr]">
-                <p className="mb-0">ส่วนลด</p>
-                <p className="mb-0 text-end">500</p>
-            </div> */}
+
+          <div className="grid grid-cols-[3fr_1fr]">
+            <p className="mb-0">ส่วนลด</p>
+            <p className="mb-0 text-end">{Math.floor(data)}</p>
+          </div>
           <div className="grid grid-cols-[3fr_1fr]">
             <p className="mb-0">ค่าบริการแพลทฟอร์ม</p>
             <p className="mb-0 text-end">50</p>

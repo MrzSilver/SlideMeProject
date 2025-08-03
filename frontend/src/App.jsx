@@ -29,6 +29,7 @@ import Receipt from "./components/User/HomeUser/Payment/Receipt";
 import DriverDetail from "./components/User/HomeUser/DCSS/DriverDetail";
 import UseCoupon from "./components/User/HomeUser/Payment/UseCoupon";
 import OrderStatusListUser from "./components/User/ListUser/PendingOrder/OrderStatusList";
+import AllCoupon from "./components/User/HomeUser/AllCoupon";
 
 import ListPendingOrder from "./components/User/ListUser/ListPendingOrder";
 import Review from "./components/User/ListUser/PendingOrder/Review";  
@@ -103,6 +104,7 @@ function App() {
               <Route path="EditUserProfile" element={<EditUserProfile />} />
               <Route path="Review" element={<Review />} />
               <Route path="UserMassage" element={<UserMassage />} />
+              <Route path="AllCoupon" element={<AllCoupon />} />
             </Route>
 
             {/* Driver */}

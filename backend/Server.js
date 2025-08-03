@@ -1,5 +1,7 @@
 const express = require("express");
 const cors = require("cors");
+const couponRoutes = require('./coupon/coupon.routes');
+const orderdetailRoutes = require('./orderdetail/order.routes');
 
 const app = express();
 const PORT = 3000;
@@ -16,8 +18,10 @@ app.get("/", (req, res) => {
 });
 
 // Location Routes
-app.use('/api', locationRoutes);
+//app.use('/api', locationRoutes);
 
+app.use('/api', couponRoutes);
+app.use('/api', orderdetailRoutes);
 // Start the server
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

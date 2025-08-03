@@ -3,6 +3,27 @@ import { Link, useNavigate } from "react-router-dom";
 
 function PaymentCompleted() {
   const navigate = useNavigate();
+  const oerderId = 1; // Replace with actual order ID
+
+  const [order, setOrder] = React.useState(null);
+
+  React.useEffect(() => {
+    fetch("http://localhost:3000/api/order?orderId=" + oerderId)
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to fetch order data");
+        }
+        return res.json();
+      })
+      .then((data) => {
+        setOrder(data);
+      })
+      .catch((err) => {
+        console.error("Error fetching order data:", err);
+        alert("Failed to fetch order data");
+      });
+  }, []);
+  const total = order ? order.Order_Budget - order.Discount : 0;
 
   const InfoItem = ({ iconClass, label }) => (
     <div className="flex flex-col items-center text-[#0DC964]">
@@ -19,27 +40,31 @@ function PaymentCompleted() {
         <div className="bg-[#0DC964] w-30 h-30 rounded-full flex items-center justify-center text-white mb-4 mx-auto">
           <i className="bi bi-check2 text-7xl"></i>
         </div>
-
         {/* Thank You Message */}
         <p className="text-center font-semibold text-xl mb-2">
           ขอบคุณสำหรับการเรียกรถ
         </p>
 
-        {/* Order Status Box */}
-        <div className="bg-green-100 border border-gray-300 rounded-xl p-4 mb-2">
+        <div className="bg-green-100 border border-gray-300 rounded-xl p-4 mb-2 text-center">
           <p className="font-semibold text-xl mb-2">Order Status</p>
-          <div className="flex justify-between mb-2">
-            <span>ทั้งหมด</span>
-            <span>2,230</span>
-          </div>
-          <div className="flex justify-between mb-2">
-            <span>ส่วนลด</span>
-            <span className="text-red-500">100</span>
-          </div>
-          <div className="flex justify-between font-bold text-lg">
-            <span>รวมทั้งหมด</span>
-            <span>2,130</span>
-          </div>
+          {order ? (
+            <>
+              <div className="flex justify-between mb-2">
+                <span>ทั้งหมด</span>
+                <span>{Math.round(order.Order_Budget)}</span>
+              </div>
+              <div className="flex justify-between mb-2">
+                <span>ส่วนลด</span>
+                <span className="text-red-500">{Math.round(order.Discount)}</span>
+              </div>
+              <div className="flex justify-between font-bold text-lg">
+                <span>รวมทั้งหมด</span>
+                <span>{Math.round(total)}</span>
+              </div>
+            </>
+          ) : (
+            <p>Loading...</p>
+          )}
         </div>
 
         {/* Driver Profile Section */}

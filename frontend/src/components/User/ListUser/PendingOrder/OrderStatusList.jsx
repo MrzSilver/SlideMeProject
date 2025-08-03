@@ -3,6 +3,27 @@ import { Link, useNavigate } from "react-router-dom";
 
 function OrderStatusListUser() {
   const navigate = useNavigate();
+  const orderId = 2; // Replace with actual order ID
+
+  const updateOrderStatus = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/order?orderId="+orderId, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ status: "expired" }), // Adjust the payload as needed
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to update order status");
+      }
+
+      console.log("Order status updated successfully");
+    } catch (error) {
+      console.error("Error updating order status:", error);
+    }
+  };
 
   const handleBack = () => {
     navigate(-1);
@@ -76,9 +97,15 @@ function OrderStatusListUser() {
               <i className="bi bi-chat text-white"></i>
             </button>
           </div>
-
-          {/* ปุ่มกลับ  */}
-          <div className="flex justify-center items-center">
+            {/* ปุ่ม Cancel และ กลับ */}
+            <div className="flex justify-around items-center mb-4">
+            <button
+              onClick={ () => {updateOrderStatus(); navigate("/UserHome")}}
+              style={{ borderRadius: "50px" }}
+              className="bg-red-500 text-white w-[120px] h-[30px] font-bold text-l flex items-center justify-center hover:bg-red-600 transition"
+            >
+              Cancel
+            </button>
             <button
               onClick={() => navigate("/ListPendingOrder")}
               style={{ borderRadius: "50px" }}
@@ -86,7 +113,7 @@ function OrderStatusListUser() {
             >
               กลับ
             </button>
-          </div>
+            </div>
         </div>
       </div>
     </div>
